@@ -66,10 +66,28 @@ class PreferencesDataStore(
         get() = settings[SettingsKeys.FIRST_LAUNCH, true]
         set(value) { settings[SettingsKeys.FIRST_LAUNCH] = value }
 
-    // ==================== Circle Preferences ====================
+    // ==================== Water Intake Settings ====================
 
-    // Circle-specific preferences will be added here as features are built
-    // e.g., default contribution amount, preferred payout position, etc.
+    var dailyGoalMl: Double
+        get() = settings[SettingsKeys.DAILY_GOAL_ML, 2000.0]
+        set(value) { settings[SettingsKeys.DAILY_GOAL_ML] = value }
+
+    fun observeDailyGoalMl(): Flow<Double> =
+        flowSettings.getDoubleFlow(SettingsKeys.DAILY_GOAL_ML, 2000.0)
+
+    var waterUnit: String
+        get() = settings[SettingsKeys.WATER_UNIT, "ML"]
+        set(value) { settings[SettingsKeys.WATER_UNIT] = value }
+
+    fun observeWaterUnit(): Flow<String> =
+        flowSettings.getStringFlow(SettingsKeys.WATER_UNIT, "ML")
+
+    var isLargeText: Boolean
+        get() = settings[SettingsKeys.LARGE_TEXT, false]
+        set(value) { settings[SettingsKeys.LARGE_TEXT] = value }
+
+    fun observeIsLargeText(): Flow<Boolean> =
+        flowSettings.getBooleanFlow(SettingsKeys.LARGE_TEXT, false)
 
     // ==================== Utility Methods ====================
 

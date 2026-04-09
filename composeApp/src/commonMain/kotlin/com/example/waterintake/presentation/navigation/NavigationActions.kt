@@ -8,23 +8,27 @@ import androidx.navigation.NavHostController
  */
 class NavigationActions(private val navController: NavHostController) {
 
-    // Main navigation
     fun navigateToHome() {
         navController.navigate(Routes.Home) {
             popUpTo(Routes.Splash) { inclusive = true }
         }
     }
 
-    fun navigateToDetail(intakeId: String) {
-        navController.navigate(Routes.Details)
+    fun navigateToLogIntake() {
+        navController.navigate(Routes.LogIntake)
+    }
+
+    fun navigateToHistory() {
+        navController.navigate(Routes.History)
+    }
+
+    fun navigateToDetail(entryId: Long) {
+        navController.navigate(Routes.Detail(entryId))
     }
 
     fun navigateToSettings() {
         navController.navigate(Routes.Settings)
     }
 
-    // Utility
-    fun navigateBack(): Boolean {
-        return navController.popBackStack()
-    }
+    fun navigateBack(): Boolean = navController.popBackStack()
 }

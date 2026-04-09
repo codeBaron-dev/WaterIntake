@@ -13,28 +13,6 @@ import kotlinx.coroutines.launch
  * @param Event The UI event type that extends [UiEvent]
  * @param Effect The UI effect type that extends [UiEffect]
  *
- * Usage:
- * ```
- * class LoginViewModel(
- *     private val loginUseCase: LoginUseCase
- * ) : BaseViewModel<LoginState, LoginEvent, LoginEffect>(LoginState()) {
- *
- *     override fun handleEvent(event: LoginEvent) {
- *         when (event) {
- *             is LoginEvent.EmailChanged -> updateState { copy(email = event.email) }
- *             is LoginEvent.PasswordChanged -> updateState { copy(password = event.password) }
- *             is LoginEvent.LoginClicked -> performLogin()
- *         }
- *     }
- *
- *     private fun performLogin() {
- *         launchWithLoading {
- *             loginUseCase(state.value.email, state.value.password)
- *             sendEffect(LoginEffect.NavigateToHome)
- *         }
- *     }
- * }
- * ```
  */
 abstract class BaseViewModel<State : UiState, Event : UiEvent, Effect : UiEffect>(
     initialState: State

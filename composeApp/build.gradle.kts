@@ -36,9 +36,6 @@ kotlin {
             //added dependencies
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
-            implementation(libs.ktor.client.okhttp)
-            // Security - EncryptedSharedPreferences for sensitive token storage
-            implementation(libs.androidx.security.crypto)
             // Splash Screen API
             implementation(libs.androidx.core.splashscreen)
         }
@@ -69,8 +66,6 @@ kotlin {
             implementation(libs.core)
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
-            implementation(libs.bundles.ktor)
-            implementation(libs.ktor.serialization.kotlinx.json)
             api(libs.koin.core)
             implementation(libs.cmp.image.pick.n.crop)
             implementation(libs.room.runtime)
@@ -85,7 +80,6 @@ kotlin {
         }
         iosMain.dependencies {
             //added dependencies
-            implementation(libs.ktor.client.darwin)
             implementation(libs.network)
         }
     }

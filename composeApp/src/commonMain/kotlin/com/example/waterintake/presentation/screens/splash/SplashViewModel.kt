@@ -7,17 +7,14 @@ import com.example.waterintake.presentation.mvi.UiEvent
 import com.example.waterintake.presentation.mvi.UiState
 import kotlinx.coroutines.delay
 
-// State
 data class SplashState(
     val isLoading: Boolean = true
 ) : UiState
 
-// Events
 sealed interface SplashEvent : UiEvent {
     data object CheckAuthStatus : SplashEvent
 }
 
-// Effects
 sealed interface SplashEffect : UiEffect {
     data object NavigateToHome : SplashEffect
 }

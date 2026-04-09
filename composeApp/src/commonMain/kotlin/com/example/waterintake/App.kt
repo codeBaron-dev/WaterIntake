@@ -19,6 +19,7 @@ import com.example.waterintake.presentation.navigation.AppNavigationHost
 import com.example.waterintake.presentation.theme.AppTheme
 import com.example.waterintake.presentation.theme.LocalToggleTheme
 import org.jetbrains.compose.resources.painterResource
+import org.koin.compose.KoinContext
 
 import waterintake.composeapp.generated.resources.Res
 import waterintake.composeapp.generated.resources.compose_multiplatform
@@ -38,9 +39,13 @@ fun App() {
         userThemeOverride = !isDarkTheme
     }
 
-    CompositionLocalProvider(LocalToggleTheme provides toggleTheme) {
-        AppTheme(darkTheme = isDarkTheme, animateColors = false) {
-            AppNavigationHost()
+    // KoinContext provides LocalKoinApplication to the Compose tree.
+    // Required on iOS (koin-android handles this automatically on Android via the Activity).
+    KoinContext {
+        CompositionLocalProvider(LocalToggleTheme provides toggleTheme) {
+            AppTheme(darkTheme = isDarkTheme, animateColors = false) {
+                AppNavigationHost()
+            }
         }
     }
 }

@@ -1,7 +1,8 @@
 package com.example.waterintake.di
 
-import io.ktor.client.engine.*
-import io.ktor.client.engine.darwin.*
+import com.example.waterintake.data.local.database.AppDatabase
+import com.example.waterintake.data.local.database.getDatabaseBuilder
+import com.example.waterintake.data.local.database.getRoomDatabase
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.koin.core.module.Module
 import org.koin.dsl.module
@@ -11,8 +12,7 @@ import org.koin.dsl.module
  */
 @ExperimentalForeignApi
 val iosPlatformModule = module {
-    // Room Database
-    // e.g., single<CirclDatabase> { getRoomDatabase(getDatabaseBuilder()) }
+    single<AppDatabase> { getRoomDatabase(getDatabaseBuilder()) }
 }
 
 /**

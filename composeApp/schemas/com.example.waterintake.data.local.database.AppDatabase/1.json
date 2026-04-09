@@ -2,21 +2,33 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "071880ebd28077041a99055df4c52858",
+    "identityHash": "77e321c567bd6c8b88b5ebacbd1c1174",
     "entities": [
       {
-        "tableName": "_placeholder",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "tableName": "water_entries",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `volume_ml` REAL NOT NULL, `timestamp_ms` INTEGER NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
             "columnName": "id",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "volumeMl",
+            "columnName": "volume_ml",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestampMs",
+            "columnName": "timestamp_ms",
+            "affinity": "INTEGER",
+            "notNull": true
           }
         ],
         "primaryKey": {
-          "autoGenerate": false,
+          "autoGenerate": true,
           "columnNames": [
             "id"
           ]
@@ -25,7 +37,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '071880ebd28077041a99055df4c52858')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '77e321c567bd6c8b88b5ebacbd1c1174')"
     ]
   }
 }

@@ -17,4 +17,9 @@ object SettingsKeys {
     const val LAST_SYNC_TIMESTAMP = "last_sync_timestamp"
     const val APP_VERSION = "app_version"
     const val FIRST_LAUNCH = "first_launch"
+
+    // Water Intake Settings
+    const val DAILY_GOAL_ML = "daily_goal_ml"
+    const val WATER_UNIT = "water_unit"
+    const val LARGE_TEXT = "large_text"
 }

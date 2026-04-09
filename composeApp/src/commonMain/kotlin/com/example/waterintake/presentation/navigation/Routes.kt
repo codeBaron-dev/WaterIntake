@@ -14,8 +14,14 @@ sealed interface Routes {
     data object Home : Routes
 
     @Serializable
-    data object Details : Routes
+    data class Detail(val entryId: Long) : Routes
+
+    @Serializable
+    data object History : Routes
 
     @Serializable
     data object Settings : Routes
+
+    @Serializable
+    data object LogIntake : Routes
 }

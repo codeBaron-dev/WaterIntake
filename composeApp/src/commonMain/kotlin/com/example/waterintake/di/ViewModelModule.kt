@@ -1,5 +1,10 @@
 package com.example.waterintake.di
 
+import com.example.waterintake.presentation.screens.detail.DetailViewModel
+import com.example.waterintake.presentation.screens.history.HistoryViewModel
+import com.example.waterintake.presentation.screens.home.HomeViewModel
+import com.example.waterintake.presentation.screens.logintake.LogIntakeViewModel
+import com.example.waterintake.presentation.screens.settings.SettingsViewModel
 import com.example.waterintake.presentation.screens.splash.SplashViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
@@ -9,7 +14,10 @@ import org.koin.dsl.module
  * Using Koin's viewModelOf for automatic ViewModel scoping.
  */
 val viewModelModule = module {
-
-    // Splash ViewModel
     viewModelOf(::SplashViewModel)
+    viewModelOf(::HomeViewModel)
+    viewModelOf(::LogIntakeViewModel)
+    viewModelOf(::HistoryViewModel)
+    viewModelOf(::DetailViewModel)
+    viewModelOf(::SettingsViewModel)
 }

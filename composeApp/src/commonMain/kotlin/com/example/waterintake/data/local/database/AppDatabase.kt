@@ -4,47 +4,18 @@ import androidx.room.ConstructedBy
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
-import com.example.waterintake.data.local.database.entity.PlaceholderEntity
+import com.example.waterintake.data.local.database.dao.WaterEntryDao
+import com.example.waterintake.data.local.database.entity.WaterEntryEntity
 
-/**
- * Main Room database for the Circl application.
- *
- * This database is configured for Kotlin Multiplatform and supports auto-migration.
- * Entities and DAOs should be added as the application features are implemented.
- *
- * ## Auto-Migration Setup
- * When adding new entities or modifying schema:
- * 1. Add entity classes to the `entities` array
- * 2. Increment the `version` number
- * 3. Add auto-migration: `autoMigrations = [AutoMigration(from = X, to = Y)]`
- * 4. For complex migrations requiring data transformation, create an `AutoMigrationSpec`
- *
- * ## Adding Entities
- * ```kotlin
- * @Database(
- *     entities = [UserEntity::class, TaxRecordEntity::class],
- *     version = 2,
- *     autoMigrations = [AutoMigration(from = 1, to = 2)]
- * )
- * ```
- *
- * ## Adding DAOs
- * Add abstract functions for each DAO:
- * ```kotlin
- * abstract fun userDao(): UserDao
- * abstract fun taxRecordDao(): TaxRecordDao
- * ```
- */
 @Database(
-    entities = [PlaceholderEntity::class],
+    entities = [WaterEntryEntity::class],
     version = 1,
     exportSchema = true,
     autoMigrations = []
 )
 @ConstructedBy(AppDatabaseConstructor::class)
 abstract class AppDatabase : RoomDatabase() {
-    // DAOs will be added here as entities are created
-    // e.g., abstract fun circleDao(): CircleDao
+    abstract fun waterEntryDao(): WaterEntryDao
 }
 
 /**
